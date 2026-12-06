@@ -1,0 +1,8 @@
+# Ảnh tham chiếu riêng tư, bản làm việc và đầu ra build
+/assets/references/
+/assets/working/
+/dist/
+
+# Tệp tạm
+*.tmp
+*.swp

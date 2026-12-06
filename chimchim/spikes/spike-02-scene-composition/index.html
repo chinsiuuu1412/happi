@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chimchim · SPIKE-02</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="project">CHIMCHIM / SPIKE-02</p>
+      <h1>Kiểm tra bố cục cảnh tĩnh</h1>
+    </div>
+    <p id="status" role="status">Đang tải sáu ảnh mẫu…</p>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" aria-labelledby="scene-title">
+      <div class="stage-header">
+        <h2 id="scene-title">Chọn trang phục</h2>
+        <output id="surface-size"></output>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="scene-canvas" width="360" height="640" role="img" aria-label="Bản xem trước cảnh tĩnh"></canvas>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="diagnostic-title">
+      <div class="panel-header">
+        <h2 id="diagnostic-title">Điều khiển chẩn đoán</h2>
+        <p id="scene-note"></p>
+      </div>
+      <form id="controls">
+        <fieldset class="selectors">
+          <legend>Cảnh và lưới</legend>
+          <label>Cảnh
+            <select id="scene-select"><option value="selection">Chọn trang phục</option><option value="battle">Đấu trường</option></select>
+          </label>
+          <label>Trang phục
+            <select id="costume-select"><option value="S01">Váy đỏ</option><option value="S02">Taekwondo</option><option value="S03">Việt Đức</option></select>
+          </label>
+          <label>Lưới raster
+            <select id="grid-select"><option value="360">360 × 640</option><option value="180">180 × 320</option></select>
+          </label>
+        </fieldset>
+        <div id="position-controls"></div>
+        <fieldset class="toggles">
+          <legend>Lớp chẩn đoán</legend>
+          <label><input type="checkbox" data-toggle="background" checked> Nền</label>
+          <label><input type="checkbox" data-toggle="shadows" checked> Bóng riêng</label>
+          <label><input type="checkbox" data-toggle="frame"> Toàn frame</label>
+          <label><input type="checkbox" data-toggle="visible" checked> Bounds chẩn đoán</label>
+          <label><input type="checkbox" data-toggle="ground" checked> Đường đất</label>
+          <label><input type="checkbox" data-toggle="anchors" checked> Dấu neo</label>
+          <label><input type="checkbox" data-toggle="safe" checked> Vùng UI</label>
+          <label><input type="checkbox" data-toggle="dialogue" checked> Vùng thoại</label>
+          <label><input type="checkbox" data-toggle="hud" checked> HUD</label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="reset-scene">Đặt lại cảnh</button>
+          <button type="button" id="reset-all">Nạp mốc bàn giao</button>
+          <button type="button" id="copy-measurements">Sao chép số đo</button>
+        </div>
+      </form>
+      <p id="copy-status" role="status"></p>
+      <h3>Số đo và vị trí</h3>
+      <pre id="measurements" tabindex="0" aria-label="Số đo và tham số chẩn đoán">Chờ tải ảnh.</pre>
+    </section>
+  </main>
+</body>
+</html>

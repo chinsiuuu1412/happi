@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Chọn trang phục · chimchim</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; display:grid; place-items:center; padding:12px; background:#272330; color:#fff8ec; font:16px system-ui}
+main {width:min(360px,100%); position:relative}
+canvas {display:block; width:100%; height:auto; image-rendering:pixelated; background:#38333a}
+h1, .costumes, output {position:absolute; margin:0; text-align:center}
+h1 {top:3.75%; left:8.33%; width:83.34%; font-size:clamp(1rem,5vw,1.35rem); background:#282234ed; padding:7px 0; border:1px solid #b69b7e}
+.costumes {top:82.1875%; left:6.6667%; width:86.6666%; display:grid; grid-template-columns:repeat(3,1fr); column-gap:2.8846%}
+button,output {color:inherit; background:#282234ed; border:1px solid #b69b7e}
+button {min-width:0; padding:5px 1px; min-height:36px; font:inherit; font-size:clamp(.72rem,3.5vw,.93rem); cursor:pointer}
+button[aria-pressed=true] {background:#64503b; border-color:#ffe0a3}
+button:focus-visible {outline:2px solid #fff2cc; outline-offset:2px}
+output {left:29.1667%; width:41.6666%; top:90%; min-height:5.625%; display:grid; place-items:center; font-size:.9rem}
+</style>
+<main>
+  <canvas width="360" height="640" aria-label="Chi Mai tại ký túc xá"></canvas>
+  <h1>Chọn trang phục</h1>
+  <div class="costumes" role="group" aria-label="Trang phục">
+    <button data-costume="S01" aria-pressed="false" disabled>Váy đỏ</button>
+    <button data-costume="S02" aria-pressed="false" disabled>Taekwondo</button>
+    <button data-costume="S03" aria-pressed="false" disabled>Việt Đức</button>
+  </div>
+  <output id="status">Đang tải…</output>
+</main>
+<script type="module" src="/preview.js"></script>
+</html>

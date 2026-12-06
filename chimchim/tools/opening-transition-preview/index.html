@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mở đầu · chimchim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#211b29;color:#fff1db;font:16px system-ui;display:grid;justify-items:center;gap:10px}
+main{position:relative;width:min(360px,100%,calc(76svh * 9 / 16));aspect-ratio:9/16;overflow:hidden;background:#39283d;border:2px solid #9e7262;isolation:isolate}
+canvas,#panel,#curtain{position:absolute;inset:0;width:100%;height:100%}canvas{image-rendering:pixelated}
+#panel{display:grid;align-content:center;justify-items:center;text-align:center;padding:8%;gap:14px}
+main[data-stage^="opening"] #panel,main[data-stage="journey"] #panel {background:radial-gradient(ellipse,#593747 5%,#39283d 75%);box-shadow:inset 0 0 0 9px #7d534b}
+main[data-stage="opening1"] #panel,main[data-stage="opening2"] #panel{background:#39283d url("/assets/opening.png") center/cover no-repeat;image-rendering:pixelated;box-shadow:none}
+main[data-stage="selection"] #panel{align-content:end;padding-bottom:4%;pointer-events:none}
+#options button,#action{pointer-events:auto}h1,p{margin:0}h1{font-size:clamp(1rem,4vw,1.4rem)}#line{font-weight:650;min-height:2.8em;line-height:1.4}
+button{padding:6px 8px;color:inherit;background:#443044;border:1px solid #c79b77;border-radius:4px;font:inherit}button[aria-pressed=true]{background:#79523f}button:focus-visible{outline:2px solid #ffe2a8}
+#options{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:.8rem}#curtain{z-index:2;background:#291e31;pointer-events:none}
+#more{animation:blink 1.2s steps(2,end) infinite}@keyframes blink{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){#more{animation:none}}
+[hidden]{display:none!important}aside{text-align:center;font-size:.83rem}aside button{margin:3px}.envelope{width:112px;height:66px;background:#edba91;border:2px solid #a86d68;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.envelope:before{display:block;content:"";height:39px;background:#fbdfb4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top}
+.envelope.open:before{animation:unfold 1750ms ease both}@keyframes unfold{to{transform:scaleY(-1)}}@media(prefers-reduced-motion:reduce){.envelope.open:before{animation:none}}
+</style>
+<main data-stage="loading" aria-label="Khung xem trước"><canvas width="360" height="640" hidden></canvas><section id="panel">
+<h1 id="heading" hidden></h1><p id="line" role="status">Đang tải…</p><span id="more" aria-hidden="true" hidden>▼</span>
+<div id="options" hidden></div><div id="envelope" class="envelope" aria-hidden="true" hidden></div><button id="action" hidden>Tiếp tục</button></section><div id="curtain" hidden></div></main>
+<aside>Điều khiển preview<br><button id="exit" disabled>Thoát</button><button id="retry" disabled>Chơi lại</button><button id="victory" disabled>Thử chuyển sau Victory</button></aside>
+<script type="module" src="/preview.js"></script>

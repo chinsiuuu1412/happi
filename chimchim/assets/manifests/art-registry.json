@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "assets": {
+    "selection-red-dress": {
+      "image": "/assets/production/characters/selection/ch-an01-red-dress-selection-idle-v02.png",
+      "manifest": "/assets/production/characters/selection/ch-an01-red-dress-selection-idle-v02.json",
+      "animationId": "CH-AN01",
+      "costume": "red-dress"
+    },
+    "selection-taekwondo": {
+      "image": "/assets/production/characters/selection/ch-an01-taekwondo-selection-idle-v01.png",
+      "manifest": "/assets/production/characters/selection/ch-an01-taekwondo-selection-idle-v01.json",
+      "animationId": "CH-AN01-TAEKWONDO",
+      "costume": "taekwondo"
+    },
+    "selection-viet-duc": {
+      "image": "/assets/production/characters/selection/ch-an01-viet-duc-selection-idle-v01.png",
+      "manifest": "/assets/production/characters/selection/ch-an01-viet-duc-selection-idle-v01.json",
+      "animationId": "CH-AN01-VIET-DUC",
+      "costume": "viet-duc"
+    },
+    "S01": {
+      "image": "/assets/production/characters/static/s01-char-01-base-working-v01.png"
+    },
+    "S02": {
+      "image": "/assets/production/characters/static/s02-char-01-taekwondo-working-v01.png"
+    },
+    "S03": {
+      "image": "/assets/production/characters/static/s03-char-01-viet-duc-working-v01.png"
+    },
+    "S04": {
+      "image": "/assets/production/monsters/s04-mon-01-base-working-v01.png"
+    },
+    "S05": {
+      "image": "/assets/production/environments/s05-env-01-dormitory-working-v01.png"
+    },
+    "S06": {
+      "image": "/assets/production/environments/s06-env-02-vinuni-working-v01.png"
+    },
+    "monster-idle": {
+      "image": "/assets/production/monsters/mon-an01-v01.png",
+      "manifest": "/assets/production/monsters/mon-an01-v01.json",
+      "animationId": "MON-AN01"
+    },
+    "opening": {
+      "image": "/assets/production/environments/opening-background-v01.png"
+    },
+    "dialogue": {
+      "image": "/assets/production/ui/dialogue-corner-v01.png"
+    },
+    "button": {
+      "image": "/assets/production/ui/button-corner-v01.png"
+    },
+    "selected": {
+      "image": "/assets/production/ui/costume-selected-v01.png"
+    },
+    "card": {
+      "image": "/assets/production/ui/birthday-card-background-v01.png"
+    },
+    "battle-03-red-dress": {
+      "image": "/assets/production/characters/battle/ch-an03-red-dress-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an03-red-dress-v01.json",
+      "animationId": "CH-AN03-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-04-red-dress": {
+      "image": "/assets/production/characters/battle/ch-an04-red-dress-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an04-red-dress-v01.json",
+      "animationId": "CH-AN04-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-05-red-dress": {
+      "image": "/assets/production/characters/battle/ch-an05-red-dress-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an05-red-dress-v01.json",
+      "animationId": "CH-AN05-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-06-red-dress": {
+      "image": "/assets/production/characters/battle/ch-an06-red-dress-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an06-red-dress-v01.json",
+      "animationId": "CH-AN06-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-07-red-dress": {
+      "image": "/assets/production/characters/reaction/ch-an07-red-dress-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an07-red-dress-v01.json",
+      "animationId": "CH-AN07-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-08-red-dress": {
+      "image": "/assets/production/characters/reaction/ch-an08-red-dress-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an08-red-dress-v01.json",
+      "animationId": "CH-AN08-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "battle-09-red-dress": {
+      "image": "/assets/production/characters/reaction/ch-an09-red-dress-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an09-red-dress-v01.json",
+      "animationId": "CH-AN09-RED-DRESS",
+      "costume": "red-dress"
+    },
+    "vinuni-cloud": {
+      "image": "/assets/production/environments/vinuni-cloud-overlay-v01.png"
+    },
+    "mon-an02": {
+      "image": "/assets/production/monsters/mon-an02-v01.png",
+      "manifest": "/assets/production/monsters/mon-an02-v01.json",
+      "animationId": "MON-AN02"
+    },
+    "mon-an03": {
+      "image": "/assets/production/monsters/mon-an03-v04.png",
+      "manifest": "/assets/production/monsters/mon-an03-v04.json",
+      "animationId": "MON-AN03"
+    },
+    "mon-an04": {
+      "image": "/assets/production/monsters/mon-an04-v01.png",
+      "manifest": "/assets/production/monsters/mon-an04-v01.json",
+      "animationId": "MON-AN04"
+    },
+    "mon-an05": {
+      "image": "/assets/production/monsters/mon-an05-v01.png",
+      "manifest": "/assets/production/monsters/mon-an05-v01.json",
+      "animationId": "MON-AN05"
+    },
+    "mon-an07": {
+      "image": "/assets/production/monsters/mon-an07-v01.png",
+      "manifest": "/assets/production/monsters/mon-an07-v01.json",
+      "animationId": "MON-AN07"
+    },
+    "battle-09-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/reaction/ch-an09-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an09-taekwondo-v01.json",
+      "animationId": "CH-AN09-TAEKWONDO"
+    },
+    "battle-09-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/reaction/ch-an09-viet-duc-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an09-viet-duc-v01.json",
+      "animationId": "CH-AN09-VIET-DUC"
+    },
+    "battle-08-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/reaction/ch-an08-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an08-taekwondo-v01.json",
+      "animationId": "CH-AN08-TAEKWONDO"
+    },
+    "battle-08-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/reaction/ch-an08-viet-duc-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an08-viet-duc-v01.json",
+      "animationId": "CH-AN08-VIET-DUC"
+    },
+    "battle-07-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/reaction/ch-an07-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an07-taekwondo-v01.json",
+      "animationId": "CH-AN07-TAEKWONDO"
+    },
+    "battle-07-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/reaction/ch-an07-viet-duc-v01.png",
+      "manifest": "/assets/production/characters/reaction/ch-an07-viet-duc-v01.json",
+      "animationId": "CH-AN07-VIET-DUC"
+    },
+    "battle-06-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/battle/ch-an06-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an06-taekwondo-v01.json",
+      "animationId": "CH-AN06-TAEKWONDO"
+    },
+    "battle-06-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/battle/ch-an06-viet-duc-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an06-viet-duc-v01.json",
+      "animationId": "CH-AN06-VIET-DUC"
+    },
+    "battle-05-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/battle/ch-an05-taekwondo-v03.png",
+      "manifest": "/assets/production/characters/battle/ch-an05-taekwondo-v03.json",
+      "animationId": "CH-AN05-TAEKWONDO"
+    },
+    "battle-05-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/battle/ch-an05-viet-duc-v02.png",
+      "manifest": "/assets/production/characters/battle/ch-an05-viet-duc-v02.json",
+      "animationId": "CH-AN05-VIET-DUC"
+    },
+    "battle-04-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/battle/ch-an04-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an04-taekwondo-v01.json",
+      "animationId": "CH-AN04-TAEKWONDO"
+    },
+    "battle-04-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/battle/ch-an04-viet-duc-v02.png",
+      "manifest": "/assets/production/characters/battle/ch-an04-viet-duc-v02.json",
+      "animationId": "CH-AN04-VIET-DUC"
+    },
+    "battle-03-taekwondo": {
+      "costume": "taekwondo",
+      "image": "/assets/production/characters/battle/ch-an03-taekwondo-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an03-taekwondo-v01.json",
+      "animationId": "CH-AN03-TAEKWONDO"
+    },
+    "battle-03-viet-duc": {
+      "costume": "viet-duc",
+      "image": "/assets/production/characters/battle/ch-an03-viet-duc-v01.png",
+      "manifest": "/assets/production/characters/battle/ch-an03-viet-duc-v01.json",
+      "animationId": "CH-AN03-VIET-DUC"
+    }
+  },
+  "audio": {
+    "bgm": "assets/production/audio/bgm.mp3",
+    "ui-click": "assets/production/audio/sfx/01-ui-click.wav",
+    "costume-selection": "assets/production/audio/sfx/02-costume-selection.wav",
+    "scene-transition": "assets/production/audio/sfx/03-scene-transition.wav",
+    "battle-start": "assets/production/audio/sfx/04-battle-start.wav",
+    "countdown-beep": "assets/production/audio/sfx/05-countdown-beep.wav",
+    "answer-confirmation": "assets/production/audio/sfx/06-answer-confirmation.wav",
+    "arcade-action-01": "assets/production/audio/sfx/07-arcade-action-01.wav",
+    "arcade-action-02": "assets/production/audio/sfx/08-arcade-action-02.wav",
+    "arcade-finisher": "assets/production/audio/sfx/09-arcade-finisher.wav",
+    "monster-reaction": "assets/production/audio/sfx/10-monster-reaction.wav",
+    "green-magic-charge": "assets/production/audio/sfx/11-green-magic-charge.wav",
+    "green-magic-travel": "assets/production/audio/sfx/12-green-magic-travel.wav",
+    "green-magic-burst": "assets/production/audio/sfx/13-green-magic-burst.wav",
+    "character-reaction": "assets/production/audio/sfx/14-character-reaction.wav",
+    "monster-dissolve": "assets/production/audio/sfx/15-monster-dissolve.wav",
+    "defeat": "assets/production/audio/sfx/16-defeat.wav",
+    "victory": "assets/production/audio/sfx/17-victory.wav",
+    "celebration-sparkle": "assets/production/audio/sfx/18-celebration-sparkle.wav",
+    "envelope-open": "assets/production/audio/sfx/19-envelope-open.wav",
+    "birthday-reveal": "assets/production/audio/sfx/20-birthday-reveal.wav"
+  }
+}

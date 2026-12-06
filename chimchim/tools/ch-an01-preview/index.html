@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CH-AN01 · Red Dress Selection Idle</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 16px system-ui; background: #171820; color: #f4ede6; }
+main { max-width: 880px; margin: auto; }
+h1 { font-size: 1.45rem; }
+.workspace { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 18px; }
+#scene { display: block; width: min(360px, 100%); height: auto; image-rendering: pixelated; background: #302e37; }
+.inspector { flex: 1 1 270px; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+button { min-height: 42px; padding: 6px 12px; background: #2d2935; border: 1px solid #665c6f; color: inherit; border-radius: 5px; }
+button[aria-pressed="true"] { background: #65334b; border-color: #e6a9bc; }
+button:disabled { opacity: .55; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffd29a; outline-offset: 2px; }
+#native { display: block; width: 192px; height: 320px; image-rendering: pixelated; background-color: #b9b3ae; background-image: repeating-conic-gradient(#6b666c 0% 25%, #d4ceca 0% 50%); background-size: 16px 16px; }
+[hidden] { display: none !important; }
+output { display: block; font-variant-numeric: tabular-nums; margin: 10px 0; }
+</style>
+<main>
+  <h1>CH-AN01 · Red Dress Selection Idle</h1>
+  <p id="status" role="status">Đang tải mẫu…</p>
+  <div class="workspace">
+    <canvas id="scene" width="360" height="640" aria-label="Cảnh Character Selection"></canvas>
+    <section class="inspector" aria-label="Kiểm tra animation">
+      <div class="actions" aria-label="So sánh cảnh">
+        <button id="static" aria-pressed="true">A · S01 tĩnh</button>
+        <button id="animated" aria-pressed="false">B · CH-AN01</button>
+      </div>
+      <label>Phiên bản chuyển động
+        <select id="variant" disabled>
+          <option value="v01">v01 · đã nghiệm thu</option>
+          <option value="v02" selected>v02 · nhẹ và chậm hơn</option>
+        </select>
+      </label>
+      <fieldset id="playback" disabled>
+        <legend>Phát animation</legend>
+        <div class="actions">
+          <button id="play">Phát / Tiếp tục</button><button id="pause">Tạm dừng</button>
+          <button id="previous">Frame trước</button><button id="next">Frame sau</button>
+          <button id="restart">Phát lại</button>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <label><input id="guides" type="checkbox"> Neo, bounds và vùng UI</label>
+        <label><input id="inspect" type="checkbox"> Xem pixel gốc 1:1</label>
+      </div>
+      <output id="frame">—</output>
+      <canvas id="native" width="192" height="320" aria-label="Frame ở tỷ lệ pixel gốc" hidden></canvas>
+    </section>
+  </div>
+</main>
+<script type="module" src="/preview.js"></script>

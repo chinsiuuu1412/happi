@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chimchim · SPIKE-04</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/animation-adapter.js" defer></script>
+  <script src="/state-machine.js" defer></script>
+  <script src="/tests.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+<header class="top"><h1>Kiểm tra đồng bộ trạng thái</h1><p id="status" role="status">Đang tải tài nguyên…</p></header>
+<main class="workspace">
+  <section class="stage" aria-label="Xem trước cảnh">
+    <div class="stage-header"><h2 id="scene-title">Đấu trường</h2><span>360 × 640</span></div>
+    <div class="canvas-frame"><canvas id="scene" width="360" height="640" role="img" aria-label="Cảnh thử nghiệm"></canvas></div>
+  </section>
+  <section class="panel" aria-label="Điều khiển SPIKE-04">
+    <fieldset class="selectors"><legend>Cảnh và thời gian</legend>
+      <label>Cảnh<select id="scene-select"><option value="battle">Đấu trường</option><option value="selection">Chọn trang phục</option></select></label>
+      <label>Trang phục<select id="costume"><option value="S01">Váy đỏ</option><option value="S02">Taekwondo</option><option value="S03">Việt Đức</option></select></label>
+      <label>Clock<select id="clock-mode"><option value="live">Thời gian thực</option><option value="manual">Giả lập</option></select></label>
+    </fieldset>
+    <fieldset id="controls" disabled><legend>Vòng chẩn đoán</legend>
+      <div class="actions">
+        <button id="start">Bắt đầu vòng</button><button id="reveal">Hiện xong câu hỏi</button>
+        <button id="answer-a">Option A</button><button id="answer-b">Option B</button>
+        <button id="pause">Tạm dừng</button><button id="resume">Tiếp tục</button>
+        <button id="reset">Reset phiên</button><button id="retry">Thử lại</button>
+      </div>
+      <div class="selectors">
+        <label>Bước clock (ms)<input id="step-ms" type="number" min="1" max="60000" step="1" value="100" required></label>
+        <button id="advance">Tiến clock giả lập</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Ca lỗi và cue âm thanh</legend>
+      <div class="toggles">
+        <label><input id="missing-cue" type="checkbox"> Thiếu cue chốt</label>
+        <label><input id="missing-completion" type="checkbox"> Thiếu completion</label>
+        <label><input id="playback-error" type="checkbox"> Lỗi phát</label>
+        <label><input id="audio-on" type="checkbox" checked> Audio mô phỏng khả dụng</label>
+        <label><input id="mute" type="checkbox"> Mute</label>
+      </div>
+      <div class="actions"><button id="duplicate" disabled>Lặp event đã nhận</button><button id="stale" disabled>Gửi event vòng cũ</button><button id="interrupt" disabled>Ngắt animation</button></div>
+    </fieldset>
+    <h3>State hiện tại</h3><pre id="state" tabindex="0"></pre>
+    <h3>Event gần nhất</h3><pre id="events" tabindex="0"></pre>
+    <h3>Cue âm thanh mô phỏng</h3><pre id="audio" tabindex="0"></pre>
+    <div class="actions"><button id="test" disabled>Chạy kiểm thử</button></div>
+    <pre id="results" tabindex="0">Chưa chạy.</pre>
+  </section>
+</main>
+</body>
+</html>

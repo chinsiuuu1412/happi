@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src blob:; img-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chimchim · SPIKE-05A</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/audio-controller.js" defer></script>
+  <script src="/recording-controller.js" defer></script>
+  <script src="/tests.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>Thử ghi hình và âm thanh game</h1>
+  <p id="status" role="status">Đang tải cảnh…</p>
+</header>
+<main class="workspace">
+  <section class="stage" aria-labelledby="scene-title">
+    <div class="stage-header"><h2 id="scene-title">Đấu trường</h2><span>360 × 640</span></div>
+    <div class="canvas-frame"><canvas id="scene" width="360" height="640" role="img" aria-label="Cảnh game chẩn đoán"></canvas></div>
+  </section>
+  <section class="panel" aria-label="Điều khiển ghi">
+    <fieldset class="selectors">
+      <legend>Cảnh</legend>
+      <label>Cảnh<select id="scene-select"><option value="battle">Đấu trường</option><option value="selection">Chọn trang phục</option></select></label>
+      <label>Trang phục<select id="costume"><option value="S01">Váy đỏ</option><option value="S02">Taekwondo</option><option value="S03">Việt Đức</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Đồng ý ghi cục bộ</legend>
+      <p>Chỉ ghi hình Canvas và âm thử do game tạo. Bản ghi nằm trong bộ nhớ cho đến khi bạn chọn tải.</p>
+      <div class="actions"><button id="allow">Cho phép ghi</button><button id="refuse">Tiếp tục không ghi</button></div>
+      <p id="consent" role="status">Chưa chọn</p>
+    </fieldset>
+    <fieldset>
+      <legend>Âm thanh game</legend>
+      <div class="actions">
+        <button id="enable-audio">Bật audio thử</button><button id="tone" disabled>Phát âm thử</button>
+        <button id="audio-off" disabled>Tắt audio thử</button>
+      </div>
+      <label><input id="mute" type="checkbox"> Tắt tiếng game và bản ghi</label>
+    </fieldset>
+    <fieldset>
+      <legend>Phiên ghi thử</legend>
+      <div class="selectors">
+        <label>MIME<select id="mime"><option value="auto">Tự chọn</option></select></label>
+        <label>Thời lượng<select id="duration"><option value="5">5 giây</option><option value="10">10 giây</option><option value="30" disabled>30 giây</option></select></label>
+      </div>
+      <div class="actions">
+        <button id="detect">Kiểm tra khả năng</button><button id="start" disabled>Bắt đầu thử</button>
+        <button id="stop" disabled>Dừng</button><button id="discard" disabled>Bỏ bản ghi</button>
+      </div>
+      <output id="rec-indicator" hidden>REC</output>
+      <p id="record-status" role="status"></p>
+    </fieldset>
+    <h2>Phát lại cục bộ</h2>
+    <video id="preview" controls playsinline preload="metadata" hidden></video>
+    <p id="preview-status">Chưa có bản ghi.</p>
+    <div class="actions"><button id="download" disabled>Tải xuống</button></div>
+    <h3>Số đo</h3><pre id="report" tabindex="0"></pre>
+    <div class="actions"><button id="test">Chạy kiểm thử tất định</button></div>
+    <pre id="tests" tabindex="0">Chưa chạy.</pre>
+  </section>
+</main>
+</body>
+</html>

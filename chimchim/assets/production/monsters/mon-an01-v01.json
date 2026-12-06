@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "0.1",
+  "assetId": "MON-AN01",
+  "image": "mon-an01-v01.png",
+  "animations": [
+    {
+      "id": "MON-AN01",
+      "playbackMode": "loop",
+      "displayScale": 1.07,
+      "cues": [],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 224,
+            "height": 224
+          },
+          "anchor": {
+            "x": 108,
+            "y": 188
+          },
+          "durationMs": 125
+        },
+        {
+          "rect": {
+            "x": 224,
+            "y": 0,
+            "width": 224,
+            "height": 224
+          },
+          "anchor": {
+            "x": 108,
+            "y": 188
+          },
+          "durationMs": 125
+        },
+        {
+          "rect": {
+            "x": 448,
+            "y": 0,
+            "width": 224,
+            "height": 224
+          },
+          "anchor": {
+            "x": 108,
+            "y": 188
+          },
+          "durationMs": 125
+        },
+        {
+          "rect": {
+            "x": 672,
+            "y": 0,
+            "width": 224,
+            "height": 224
+          },
+          "anchor": {
+            "x": 108,
+            "y": 188
+          },
+          "durationMs": 125
+        }
+      ]
+    }
+  ]
+}

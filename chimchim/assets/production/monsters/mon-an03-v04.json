@@ -1,0 +1,70 @@
+﻿{
+    "schemaVersion":  "0.1",
+    "assetId":  "MON-AN03",
+    "image":  "mon-an03-v04.png",
+    "animations":  [
+                       {
+                           "id":  "MON-AN03",
+                           "playbackMode":  "one-shot",
+                           "displayScale":  1.07,
+                           "cues":  [
+
+                                    ],
+                           "frames":  [
+                                          {
+                                              "anchor":  {
+                                                             "y":  188,
+                                                             "x":  112
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  224,
+                                                           "height":  224,
+                                                           "x":  0
+                                                       },
+                                              "durationMs":  125
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  188,
+                                                             "x":  112
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  224,
+                                                           "height":  224,
+                                                           "x":  224
+                                                       },
+                                              "durationMs":  125
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  188,
+                                                             "x":  112
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  224,
+                                                           "height":  224,
+                                                           "x":  448
+                                                       },
+                                              "durationMs":  125
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  188,
+                                                             "x":  112
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  224,
+                                                           "height":  224,
+                                                           "x":  672
+                                                       },
+                                              "durationMs":  125
+                                          }
+                                      ],
+                           "completionBehavior":  "hold-last"
+                       }
+                   ]
+}

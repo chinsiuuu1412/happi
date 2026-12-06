@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "0.1",
+  "assetId": "CH-AN04-RED-DRESS",
+  "image": "ch-an04-red-dress-v01.png",
+  "animations": [
+    {
+      "id": "CH-AN04-RED-DRESS",
+      "playbackMode": "one-shot",
+      "completionBehavior": "hold-last",
+      "displayScale": 0.68,
+      "cues": [
+        {
+          "id": "impact",
+          "atMs": 250.0
+        }
+      ],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333333,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333333,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 384,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333333,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 576,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333333,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333333,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 960,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 83.33333333333337,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        }
+      ]
+    }
+  ]
+}

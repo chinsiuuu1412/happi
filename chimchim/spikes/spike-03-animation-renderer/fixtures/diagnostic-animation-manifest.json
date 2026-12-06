@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "0.1",
+  "assetId": "DIAG-SPRITE-01",
+  "image": "diagnostic-sprite-sheet.png",
+  "animations": [
+    {
+      "id": "loop-constant",
+      "playbackMode": "loop",
+      "displayScale": 1,
+      "frames": [
+        {
+          "rect": {
+            "x": 4,
+            "y": 8,
+            "width": 56,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 24,
+            "y": 52
+          }
+        },
+        {
+          "rect": {
+            "x": 68,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 34,
+            "y": 47
+          }
+        },
+        {
+          "rect": {
+            "x": 140,
+            "y": 4,
+            "width": 64,
+            "height": 72
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 29,
+            "y": 61
+          }
+        },
+        {
+          "rect": {
+            "x": 212,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 37,
+            "y": 55
+          }
+        }
+      ],
+      "cues": [
+        {
+          "id": "begin",
+          "atMs": 0
+        },
+        {
+          "id": "tick",
+          "atMs": 100
+        }
+      ]
+    },
+    {
+      "id": "loop-variable",
+      "playbackMode": "loop",
+      "displayScale": 1,
+      "frames": [
+        {
+          "rect": {
+            "x": 4,
+            "y": 8,
+            "width": 56,
+            "height": 64
+          },
+          "durationMs": 80,
+          "anchor": {
+            "x": 24,
+            "y": 52
+          }
+        },
+        {
+          "rect": {
+            "x": 68,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 120,
+          "anchor": {
+            "x": 34,
+            "y": 47
+          }
+        },
+        {
+          "rect": {
+            "x": 140,
+            "y": 4,
+            "width": 64,
+            "height": 72
+          },
+          "durationMs": 200,
+          "anchor": {
+            "x": 29,
+            "y": 61
+          }
+        },
+        {
+          "rect": {
+            "x": 212,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 37,
+            "y": 55
+          }
+        }
+      ],
+      "cues": [
+        {
+          "id": "begin",
+          "atMs": 0
+        },
+        {
+          "id": "edge-a",
+          "atMs": 80
+        },
+        {
+          "id": "edge-b",
+          "atMs": 80
+        }
+      ]
+    },
+    {
+      "id": "one-shot-clear",
+      "playbackMode": "one-shot",
+      "displayScale": 1,
+      "frames": [
+        {
+          "rect": {
+            "x": 4,
+            "y": 8,
+            "width": 56,
+            "height": 64
+          },
+          "durationMs": 80,
+          "anchor": {
+            "x": 24,
+            "y": 52
+          }
+        },
+        {
+          "rect": {
+            "x": 68,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 120,
+          "anchor": {
+            "x": 34,
+            "y": 47
+          }
+        },
+        {
+          "rect": {
+            "x": 140,
+            "y": 4,
+            "width": 64,
+            "height": 72
+          },
+          "durationMs": 200,
+          "anchor": {
+            "x": 29,
+            "y": 61
+          }
+        },
+        {
+          "rect": {
+            "x": 212,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 37,
+            "y": 55
+          }
+        }
+      ],
+      "cues": [
+        {
+          "id": "edge",
+          "atMs": 80
+        },
+        {
+          "id": "terminal",
+          "atMs": 500
+        }
+      ],
+      "completionBehavior": "clear"
+    },
+    {
+      "id": "one-shot-hold",
+      "playbackMode": "one-shot",
+      "displayScale": 1,
+      "frames": [
+        {
+          "rect": {
+            "x": 4,
+            "y": 8,
+            "width": 56,
+            "height": 64
+          },
+          "durationMs": 80,
+          "anchor": {
+            "x": 24,
+            "y": 52
+          }
+        },
+        {
+          "rect": {
+            "x": 68,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 120,
+          "anchor": {
+            "x": 34,
+            "y": 47
+          }
+        },
+        {
+          "rect": {
+            "x": 140,
+            "y": 4,
+            "width": 64,
+            "height": 72
+          },
+          "durationMs": 200,
+          "anchor": {
+            "x": 29,
+            "y": 61
+          }
+        },
+        {
+          "rect": {
+            "x": 212,
+            "y": 8,
+            "width": 64,
+            "height": 64
+          },
+          "durationMs": 100,
+          "anchor": {
+            "x": 37,
+            "y": 55
+          }
+        }
+      ],
+      "cues": [
+        {
+          "id": "edge",
+          "atMs": 80
+        },
+        {
+          "id": "terminal",
+          "atMs": 500
+        }
+      ],
+      "completionBehavior": "hold-last"
+    }
+  ]
+}

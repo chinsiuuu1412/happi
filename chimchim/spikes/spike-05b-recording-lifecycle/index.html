@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; img-src 'self' blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chimchim · SPIKE-05B</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/deps/animation-adapter.js" defer></script>
+  <script src="/deps/audio-controller.js" defer></script>
+  <script src="/deps/recording-controller.js" defer></script>
+  <script src="/game-adapter.js" defer></script>
+  <script src="/resource-manager.js" defer></script>
+  <script src="/lifecycle-controller.js" defer></script>
+  <script src="/tests.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+<header class="top"><h1>Kiểm tra vòng đời ghi hình</h1><p id="status" role="status">Đang tải tài nguyên…</p></header>
+<main class="workspace">
+  <section class="stage" aria-labelledby="scene-title">
+    <div class="stage-header"><h2 id="scene-title">Chọn trang phục</h2><span>360 × 640</span></div>
+    <div class="canvas-frame"><canvas id="scene" width="360" height="640" role="img" aria-label="Cảnh game chẩn đoán"></canvas></div>
+  </section>
+  <section class="panel" aria-label="Điều khiển SPIKE-05B">
+    <fieldset id="controls" disabled>
+      <legend>Hành trình chẩn đoán</legend>
+      <label>Trang phục <select id="costume"><option value="S01">Váy đỏ</option><option value="S02">Taekwondo</option><option value="S03">Việt Đức</option></select></label>
+      <div class="actions">
+        <button id="enter">Vào đấu trường</button><button id="tutorial">Xong hướng dẫn</button><button id="round">Mở câu hỏi</button>
+        <button id="reveal">Hiện xong câu hỏi</button><button id="answer-a">Option A</button><button id="answer-b">Option B</button>
+        <button id="retry">Thử lại trận</button><button id="selection">Về chọn trang phục</button>
+      </div>
+      <div class="actions"><button id="pause">Tạm dừng</button><button id="resume">Tiếp tục</button><button id="replay">Hành trình mới</button></div>
+      <label><input id="mute" type="checkbox"> Tắt tiếng game và bản ghi</label>
+    </fieldset>
+    <fieldset>
+      <legend>Ghi Canvas và audio game</legend>
+      <p>Đồng ý ở đây chỉ chuẩn bị ghi. Recorder bắt đầu khi đấu trường đầu tiên xuất hiện.</p>
+      <div class="actions"><button id="allow" disabled>Cho phép ghi</button><button id="decline" disabled>Tiếp tục không ghi</button></div>
+      <p id="permission" role="status">Chưa chọn</p>
+      <div class="actions"><button id="stop" disabled>Dừng và giữ</button><button id="discard" disabled>Xóa bản ghi</button>
+        <button id="fault" disabled>Mô phỏng lỗi ghi</button><button id="guard" disabled>Mô phỏng giới hạn</button></div>
+      <output id="rec" hidden>REC</output>
+      <p id="record-status" role="status"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Đầu ra cục bộ</legend>
+      <video id="preview" controls playsinline preload="metadata" hidden></video>
+      <div class="actions"><button id="download" disabled>Tải video</button><button id="png" disabled>Tạo PNG chẩn đoán</button>
+        <button id="download-png" disabled>Tải PNG</button></div>
+      <p id="output-status" role="status"></p>
+    </fieldset>
+    <h3>State và tài nguyên</h3>
+    <pre id="report" tabindex="0"></pre>
+    <div class="actions"><button id="test">Chạy kiểm thử tất định</button></div>
+    <pre id="tests" tabindex="0"></pre>
+  </section>
+</main>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+    <div class="actions"><button value="cancel" autofocus>Quay lại</button><button value="confirm">Xác nhận</button></div>
+  </form>
+</dialog>
+</body>
+</html>

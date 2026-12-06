@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHIMCHIM · Hành trình sinh nhật</title>
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/lib/audio.js"></script>
+<script defer src="/lib/recording.js"></script>
+<script defer src="/lib/resources.js"></script>
+<script defer src="/lib/lifecycle.js"></script>
+<script defer src="/lib/clock.js"></script>
+<script type="module" src="/ui.js"></script>
+</head>
+<body>
+<main id="game" aria-label="CHIMCHIM">
+  <canvas id="scene" width="360" height="640" aria-hidden="true"></canvas>
+  <div id="view"></div>
+  <div id="curtain" hidden aria-hidden="true"></div>
+  <aside id="utility" aria-label="Điều khiển">
+    <button id="mute" type="button" aria-label="Tắt âm thanh" aria-pressed="false">♫</button>
+    <button id="pause" type="button" aria-label="Tạm dừng" hidden>Ⅱ</button>
+    <button id="stop" type="button" hidden>Dừng ghi</button>
+    <span id="rec" role="status" hidden>● REC</span>
+  </aside>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Xác nhận</h2>
+      <p id="confirm-copy"></p>
+      <div class="actions"><button value="cancel" autofocus>Hủy</button><button value="ok">Xác nhận</button></div>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

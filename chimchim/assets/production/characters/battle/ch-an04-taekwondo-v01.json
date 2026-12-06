@@ -1,0 +1,99 @@
+﻿{
+    "schemaVersion":  "0.1",
+    "assetId":  "CH-AN04-TAEKWONDO",
+    "image":  "ch-an04-taekwondo-v01.png",
+    "animations":  [
+                       {
+                           "id":  "CH-AN04-TAEKWONDO",
+                           "playbackMode":  "one-shot",
+                           "displayScale":  0.68,
+                           "cues":  [
+                                        {
+                                            "id":  "impact",
+                                            "atMs":  250
+                                        }
+                                    ],
+                           "frames":  [
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  0
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  192
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  384
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  576
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  768
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          },
+                                          {
+                                              "anchor":  {
+                                                             "y":  180,
+                                                             "x":  96
+                                                         },
+                                              "rect":  {
+                                                           "y":  0,
+                                                           "width":  192,
+                                                           "height":  192,
+                                                           "x":  960
+                                                       },
+                                              "durationMs":  83.333333333333329
+                                          }
+                                      ],
+                           "completionBehavior":  "hold-last"
+                       }
+                   ]
+}
