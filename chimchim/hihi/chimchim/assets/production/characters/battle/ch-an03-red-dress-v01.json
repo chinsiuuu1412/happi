@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "0.1",
+  "assetId": "CH-AN03-RED-DRESS",
+  "image": "ch-an03-red-dress-v01.png",
+  "animations": [
+    {
+      "id": "CH-AN03-RED-DRESS",
+      "playbackMode": "loop",
+      "displayScale": 0.67,
+      "cues": [],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 384,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 576,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        },
+        {
+          "rect": {
+            "x": 960,
+            "y": 0,
+            "width": 192,
+            "height": 192
+          },
+          "durationMs": 125,
+          "anchor": {
+            "x": 96,
+            "y": 180
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "0.1",
+  "assetId": "CH-AN01-TAEKWONDO",
+  "image": "ch-an01-taekwondo-selection-idle-v01.png",
+  "animations": [
+    {
+      "id": "CH-AN01-TAEKWONDO",
+      "playbackMode": "loop",
+      "displayScale": 1.1,
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        },
+        {
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        },
+        {
+          "rect": {
+            "x": 384,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        },
+        {
+          "rect": {
+            "x": 576,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        },
+        {
+          "rect": {
+            "x": 960,
+            "y": 0,
+            "width": 192,
+            "height": 320
+          },
+          "durationMs": 160,
+          "anchor": {
+            "x": 96,
+            "y": 296
+          }
+        }
+      ],
+      "cues": []
+    }
+  ]
+}
