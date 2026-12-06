@@ -35,22 +35,103 @@ const environmentPatches = {
 };
 const clock = Spike05BGame.createClock(() => performance.now());
 
+function wrapLines(ctx, value, width) {
+  const lines = [""];
+  for (const word of value.split(" ")) {
+    const line = lines.at(-1);
+    const next = line ? line + " " + word : word;
+    if (line && ctx.measureText(next).width > width) lines.push(word);
+    else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+
 function label(ctx, value, x, y, w, h, size = 14, color = "#fff1db", fill = "#26374c") {
   ctx.fillStyle = fill;
   ctx.fillRect(x, y, w, h);
   ctx.font = "bold " + size + "px " + CARD_FONT;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const lines = [""];
-  for (const word of value.split(" ")) {
-    const line = lines.at(-1);
-    const next = line ? line + " " + word : word;
-    if (line && ctx.measureText(next).width > w - 14) lines.push(word);
-    else lines[lines.length - 1] = next;
-  }
+  const lines = wrapLines(ctx, value, w - 14);
   ctx.fillStyle = color;
   lines.forEach((line, index) => ctx.fillText(line, x + w / 2,
     y + h / 2 + (index - (lines.length - 1) / 2) * (size + 3), w - 10));
+}
+
+function drawContinueButton(ctx, y, width) {
+  const x = (360 - width) / 2;
+  ctx.beginPath();
+  ctx.roundRect(x + 1, y + 1, width - 2, 42, 3);
+  ctx.fillStyle = "#633d35";
+  ctx.fill();
+  ctx.fillStyle = "#3f2733";
+  ctx.fillRect(x + 3, y + 39, width - 6, 3);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#e5b66c";
+  ctx.stroke();
+  ctx.font = "bold 13px " + CARD_FONT;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fff1db";
+  ctx.fillText("Tiếp tục", 180, y + 22);
+}
+
+function drawCaptureIntro(ctx, fullText, visibleText, showCaret) {
+  const y = 218, lineHeight = 27;
+  ctx.save();
+  ctx.font = "bold 22px " + CARD_FONT;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "#1b1323";
+  ctx.shadowBlur = 3;
+  ctx.shadowOffsetY = 2;
+  const lines = wrapLines(ctx, fullText, 280);
+  let remaining = visibleText.length;
+  for (const [index, line] of lines.entries()) {
+    const center = y + (index + .5) * lineHeight;
+    const text = line.slice(0, Math.max(0, remaining));
+    const isLast = index === lines.length - 1;
+    ctx.fillStyle = "#fff1db";
+    if (showCaret && isLast) {
+      const halfCaret = ctx.measureText(" ▸").width / 2;
+      ctx.fillText(text, 180 - halfCaret, center);
+      ctx.fillStyle = "#e5b66c";
+      ctx.fillText(" ▸", 180 + ctx.measureText(text).width / 2, center);
+    } else if (text) ctx.fillText(text, 180, center);
+    remaining -= line.length + 1;
+  }
+  ctx.restore();
+  ctx.save();
+  drawContinueButton(ctx, y + lines.length * lineHeight + 14, 84);
+  ctx.restore();
+}
+
+function drawCaptureTutorial(ctx) {
+  const x = 29, y = 160, width = 302, padding = 17, gap = 11;
+  ctx.save();
+  ctx.font = "15px " + CARD_FONT;
+  const lines = wrapLines(ctx, copy.tutorial, width - 2 * padding);
+  const buttonY = y + padding + 24 + gap + lines.length * 20 + gap;
+  const height = buttonY + 44 + padding - y;
+  ctx.fillStyle = "rgba(20, 14, 26, .6)";
+  ctx.fillRect(x - 3, y + 8, width + 6, height + 8);
+  ctx.fillStyle = "#633d35";
+  ctx.fillRect(x - 3, y - 3, width + 6, height + 6);
+  ctx.fillStyle = "#fff1db";
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = "#e5b66c";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + .5, y + .5, width - 1, height - 1);
+  ctx.strokeRect(x + 2.5, y + 2.5, width - 5, height - 5);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#301f25";
+  ctx.font = "bold 19px " + CARD_FONT;
+  ctx.fillText("Hướng dẫn trận đầu", 180, y + padding + 12);
+  ctx.font = "15px " + CARD_FONT;
+  lines.forEach((line, index) => ctx.fillText(line, 180, y + padding + 24 + gap + (index + .5) * 20));
+  drawContinueButton(ctx, buttonY, width - 2 * padding);
+  ctx.restore();
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -207,9 +288,11 @@ export function createPreview(canvas, update) {
     captureCtx.drawImage(source, 0, 0, capture.width, capture.height);
     captureCtx.save();
     captureCtx.scale(2, 2);
-    if (["opening1", "opening2", "surprise"].includes(captureStage)) {
-      const line = captureStage === stage ? snapshot().line : segments(copy.opening1)[0];
-      label(captureCtx, line, 26, 218, 308, 116, 20, "#fff8e9", "rgba(38,55,76,.82)");
+    if (["opening1", "opening2", "journey", "surprise"].includes(captureStage)) {
+      const line = captureStage === stage ? snapshot().line : reduced.matches ? copy[captureStage] : "";
+      drawCaptureIntro(captureCtx, copy[captureStage], line, line === copy[captureStage]);
+    } else if (captureStage === "tutorial") {
+      drawCaptureTutorial(captureCtx);
     } else if (["envelope", "unseal"].includes(captureStage)) {
       drawEnvelope(captureCtx, captureStage === "unseal" ? snapshot().envelopeProgress : 0);
     } else if (captureStage === "card") {
@@ -260,7 +343,7 @@ export function createPreview(canvas, update) {
       });
       label(captureCtx, "Hoàn thành", 105, 576, 150, 36);
       mark(captureCtx, "button", 106, 577, 9);
-    } else if (["tutorial", "start", "defeat", "ko", "victory", "victory-wait", "journey"].includes(stage)) {
+    } else if (["start", "defeat", "ko", "victory", "victory-wait"].includes(stage)) {
       const line = stage === "start" ? "START!" : stage === "ko" ? "K.O." : stage === "victory-wait" ? copy.victory : snapshot().line;
       label(captureCtx, line, 38, 200, 284, 114, 16);
       if (stage === "defeat") {
