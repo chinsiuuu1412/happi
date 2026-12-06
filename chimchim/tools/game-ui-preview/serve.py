@@ -38,6 +38,14 @@ for path in ART_REGISTRY["audio"].values():
     mime = {".mp3": "audio/mpeg", ".wav": "audio/wav"}[resource.suffix]
     RUNTIME_ASSETS["/" + path] = (resource, mime)
 
+for name, mime in (
+    ("noto-serif-regular.ttf", "font/ttf"),
+    ("noto-serif-italic.ttf", "font/ttf"),
+    ("OFL.txt", "text/plain; charset=utf-8"),
+):
+    RUNTIME_ASSETS[f"/assets/production/fonts/{name}"] = (PRODUCTION / "fonts" / name, mime)
+
+
 def renderer_module():
     source = OPENING["renderer_module"]().decode("utf-8")
     allowed = [Path(asset["image"]).name for asset in ASSETS.values() if "manifest" in asset]

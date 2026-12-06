@@ -11,12 +11,32 @@ export const letter = Object.freeze({
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
-const FONT = 'Georgia, "Times New Roman", serif';
+const FONT = '"Chimchim Noto Serif", serif';
+const FONT_DIRECTORY = "./assets/production/fonts/";
 const PAPER = "#fff8e9";
 const INK = "#4d292f";
 const BURGUNDY = "#702a3e";
 const GOLD = "#a6783e";
 let cardBackground;
+let cardFonts;
+
+export function loadCardFonts() {
+  if (!cardFonts) {
+    cardFonts = Promise.all(["regular", "italic"].map(style => {
+      const url = new URL(FONT_DIRECTORY + "noto-serif-" + style + ".ttf", import.meta.url);
+      const face = new FontFace("Chimchim Noto Serif", `url("${url.href}")`, {
+        style: style === "regular" ? "normal" : "italic",
+      });
+      return face.load();
+    })).then(faces => {
+      for (const face of faces) document.fonts.add(face);
+    }).catch(() => {
+      cardFonts = undefined;
+      throw Error("Không tải được phông chữ thiệp. Hãy thử lại.");
+    });
+  }
+  return cardFonts;
+}
 
 export function setCardBackground(image) {
   if (image.width !== WIDTH || image.height !== HEIGHT) throw Error("Kích thước nền thiệp không hợp lệ");

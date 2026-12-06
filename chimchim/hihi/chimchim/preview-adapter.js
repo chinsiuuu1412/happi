@@ -3,7 +3,7 @@ import { Playback, createRenderLoop, defaultActors, fixtureActor, frameAt, getRe
 import { createEffects, paintCurtain } from "./vfx.js";
 import { createBattlePresentation } from "./battle-presentation.js";
 import { createGameAudio } from "./game-audio.js";
-import { cardCanvas, paintLetter, setCardBackground } from "./birthday-card.js";
+import { cardCanvas, loadCardFonts, paintLetter, setCardBackground } from "./birthday-card.js";
 
 export const costumes = [
   ["S01", "Váy đỏ", "selection-red-dress"],
@@ -675,6 +675,7 @@ export function createPreview(canvas, update) {
         return resource;
       };
       await Promise.all([
+        loadCardFonts(),
         readPng(assets.card.image).then(setCardBackground),
         ...["dialogue", "button", "selected"].map(async id => { ornaments[id] = await readPng(assets[id].image); }),
         ...["S01", "S02", "S03", "S04", "S05", "S06", "opening"].map(async id => {
