@@ -3,7 +3,7 @@ import { Playback, createRenderLoop, defaultActors, fixtureActor, frameAt, getRe
 import { createEffects, paintCurtain } from "/vfx.js";
 import { createBattlePresentation } from "/battle-presentation.js";
 import { createGameAudio } from "./game-audio.js";
-import { cardCanvas, loadCardFonts, paintLetter, setCardBackground } from "/birthday-card.js";
+import { CARD_FONT, cardCanvas, loadCardFonts, paintLetter, setCardBackground } from "/birthday-card.js";
 
 export const costumes = [
   ["S01", "Váy đỏ", "selection-red-dress"],
@@ -38,7 +38,7 @@ const clock = Spike05BGame.createClock(() => performance.now());
 function label(ctx, value, x, y, w, h, size = 14, color = "#fff1db", fill = "#26374c") {
   ctx.fillStyle = fill;
   ctx.fillRect(x, y, w, h);
-  ctx.font = "bold " + size + "px system-ui";
+  ctx.font = "bold " + size + "px " + CARD_FONT;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const lines = [""];
@@ -496,7 +496,7 @@ export function createPreview(canvas, update) {
         if (recording) sendMedia("CARD_FRAME_READY", { name: "card" });
       }
     }
-    update(snapshot());
+    render();
     return !document.hidden && !paused && (transition || effects.pending(now) ||
       (stage === "card" && !cardReady) || ["opening1", "opening2", "selection", "journey",
       "recording-start", "arena", "tutorial", "start", "battle", "ko", "victory", "surprise", "unseal"].includes(stage));
@@ -614,8 +614,13 @@ export function createPreview(canvas, update) {
   }
 
   const loop = createRenderLoop(requestAnimationFrame.bind(window), cancelAnimationFrame.bind(window), tick);
+  function render() {
+    const view = snapshot();
+    audio.setVideoPreview(view.stage === "export" && Boolean(view.media.output));
+    update(view);
+  }
   function refresh() {
-    update(snapshot());
+    render();
     if (!paused && !document.hidden) loop.start();
   }
   function pause(hidden = false) {

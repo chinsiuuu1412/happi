@@ -11,7 +11,7 @@ export const letter = Object.freeze({
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
-const FONT = '"Chimchim Noto Serif", serif';
+export const CARD_FONT = '"Chimchim Noto Serif", serif';
 const FONT_DIRECTORY = "./assets/production/fonts/";
 const PAPER = "#fff8e9";
 const INK = "#4d292f";
@@ -114,13 +114,13 @@ export function paintLetter(canvas, reveal = 3) {
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center";
   ctx.fillStyle = BURGUNDY;
-  ctx.font = "italic 60px " + FONT;
+  ctx.font = "italic 60px " + CARD_FONT;
   ctx.fillText(letter.title, 540, 225);
   flourish(ctx, 540, 293);
 
   ctx.textAlign = "left";
   ctx.fillStyle = INK;
-  ctx.font = "36px " + FONT;
+  ctx.font = "36px " + CARD_FONT;
   const left = 119;
   const paragraphs = letter.paragraphs.map(p => wrap(ctx, p, WIDTH - left * 2));
   let lineBaseline = 400;
@@ -134,7 +134,7 @@ export function paintLetter(canvas, reveal = 3) {
 
   ctx.textAlign = "right";
   ctx.fillStyle = BURGUNDY;
-  ctx.font = "italic 40px " + FONT;
+  ctx.font = "italic 40px " + CARD_FONT;
   if (reveal >= 3) ctx.fillText(letter.signature, WIDTH - left, Math.max(1020, lineBaseline + 29));
 }
 

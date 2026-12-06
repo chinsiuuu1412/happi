@@ -4,10 +4,11 @@ const RUNTIME_SOUNDS = new Set(["bgm", "ui-click", "costume-selection", "answer-
 export function createGameAudio() {
   let context, master, music, effects, buffer, source, startedAt;
   let position = 0, muted = false, paused = false, wanted = false, closed = false;
+  let videoPreview = false;
   const clips = new Map(), active = new Set();
 
   function syncMusic() {
-    if (!wanted || muted || paused || !buffer || context?.state !== "running" || closed) {
+    if (!wanted || muted || paused || videoPreview || !buffer || context?.state !== "running" || closed) {
       if (source) {
         position = (position + context.currentTime - startedAt) % buffer.duration;
         source.stop(); source.disconnect(); source = null;
@@ -99,6 +100,11 @@ export function createGameAudio() {
 
   return { enable, load, play, capture,
     startMusic() { wanted = true; syncMusic(); },
+    setVideoPreview(value) {
+      if (videoPreview === value) return;
+      videoPreview = value;
+      syncMusic();
+    },
     mute(value) { muted = value; update(); },
     pause() { paused = true; update(); },
     resume() { paused = false; update(); },
